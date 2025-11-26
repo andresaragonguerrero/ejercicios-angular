@@ -1,0 +1,89 @@
+<main class="main">
+  <form class="form" action="" method="post" name="form">
+    <div class="">
+      <label for="input-calculate-char"></label>
+      <input type="text" [(ngModel)]="inputValue" name="input-calculate-char" placeholder="Escriba una palabra..."
+        required>
+    </div>
+    <fieldset class="form">
+      <legend>Contar caracteres</legend>
+      <button type="button" name="button-calculate-char" (click)="calculateChars(inputValue)">Contar caracteres</button>
+      <div id="result-calculate-char"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Encontrar coincidencias</legend>
+      <div>
+        <label for="input-get-coincidences"></label>
+        <input type="text" [(ngModel)]="inputValueCoincidences" name="input-get-coincidences"
+          placeholder="Escriba una palabra..." />
+        <button type="button" name="button-get-coincidences"
+          (click)="getCoincidences(inputValue, inputValueCoincidences)">Buscar coincidencias</button>
+      </div>
+      <div id="result-get-coincidences"></div>
+    </fieldset>
+  </form>
+  <section class="change-color-section">
+    <h2>Cambia el color de fondo</h2>
+    <div>
+      <button type="button" class="blue" name="button-change-color" (click)="changeColor()">Azul</button>
+      <button type="button" class="red" name="button-change-color" (click)="changeColor()">Rojo</button>
+      <button type="button" class="green" name="button-change-color" (click)="changeColor()">Verde</button>
+    </div>
+  </section>
+  <form>
+    <fieldset>
+      <legend>Carnet:</legend>
+      <div>
+        <input type="radio" id="negativeResponse" name="carnet" value="no" (click)="showInput(false)" />
+        <label for="negativeResponse">No</label>
+
+        <input type="radio" id="positiveResponse" name="carnet" value="si" (click)="showInput(true)" />
+        <label for="positiveResponse">Sí</label>
+      </div>
+      <div id="input-container" style="visibility: hidden;">
+        <input type="text" id="dni-info" />
+        <input type="date" id="date-info" />
+        <div id="ul-container"></div>
+      </div>
+    </fieldset>
+  </form>
+  <form>
+    <fieldset>
+      <legend>Cálculo de áreas:</legend>
+      <div>
+        <input type="radio" id="circle" name="calculateArea" value="circle" />
+        <label for="circle">Círculo</label>
+
+        <input type="radio" id="square" name="calculateArea" value="square" />
+        <label for="square">Cuadrado</label>
+      </div>
+      <div>
+        <input type="text" id="numberEntry" />
+      </div>
+      <div>
+        <button type="button" name="button-calculate-area" id="calculateArea" (click)="calculateArea()">Calcular
+          area</button>
+      </div>
+    </fieldset>
+  </form>
+  <form>
+    <fieldset>
+      <legend>Cálculo del IMC:</legend>
+      <div>
+        <label for="name">Nombre</label>
+        <input type="text" id="name" />
+      </div>
+      <div>
+        <label for="weight">Peso: </label><!-- (kg/lb) -->
+        <input type="text" id="weight" />
+      </div>
+      <div>
+        <label for="height">Estatura: </label><!-- (m/ft) -->
+        <input type="text" id="height" />
+      </div>
+      <div id="imc-result"></div>
+      <button type="button" name="button-calculate-imc" id="calculateIMC" (click)="calculateIMC()">Calcular IMC</button>
+    </fieldset>
+  </form>
+</main>
+<router-outlet />
